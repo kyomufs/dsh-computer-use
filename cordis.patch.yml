@@ -1,0 +1,10 @@
+- insert:
+    - id: computer-use
+      name: dsh-computer-use
+      inject: [ tools, systemPrompt ]
+      config:
+        display: ":99"
+        allowUserSession: false
+        panel:
+          enabled: true
+          port: 4599

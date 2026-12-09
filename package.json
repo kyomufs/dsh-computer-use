@@ -1,20 +1,42 @@
 {
   "name": "dsh-computer-use",
-  "version": "0.1.0",
-  "description": "Computer-use tools for DSH: windows, screenshots, clicks, typing, resize on :99 and :0",
+  "version": "0.2.0",
+  "description": "Computer-use for DSH: windows, screenshots, clicks, typing and resize on the agent display :99 or the user session :0, with a Settings page",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./client.js",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
-    "bin"
+    "bin",
+    "client.js",
+    "cordis.patch.yml"
   ],
   "engines": {
     "node": ">=20"
   },
   "license": "MIT",
-  "private": true
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kyomufs/dsh-computer-use.git"
+  },
+  "homepage": "https://github.com/kyomufs/dsh-computer-use",
+  "keywords": ["dsh", "dsh-plugin", "computer-use", "desktop", "at-spi", "xdotool", "ydotool"],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-settings"]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/schemastery": "^3.18.1"
+  }
 }
