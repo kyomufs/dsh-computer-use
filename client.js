@@ -5,7 +5,7 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react');
     const h = React.createElement;
-    const PKG = 'dsh-computer-use';
+    const PKG = 'computer-use';
 
     const colors = {
       text: 'var(--dsw-alias-label-primary, #111827)',
